@@ -65,13 +65,13 @@ Solo habria que tocar el paquete `modelo` (la clase `Biblioteca` o una clase nue
 
 | N.º | Accion | Resultado esperado | Resultado obtenido | Incidencia |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Escribir `un` en la busqueda | La lista muestra solo libros con `un` en el titulo o el autor, y el contador se actualiza | | |
-| 2 | Elegir un genero y marcar *Disponibles* | Solo salen los libros disponibles de ese genero y cambia el contador | | |
-| 3 | Seleccionar un libro prestado y abrir el menu *Libro* | *Prestar* deshabilitado y *Devolver* habilitado | | |
-| 4 | Seleccionar un libro prestado y darle a *Devolver* | Pasa a disponible, cambia la ficha y sale el mensaje abajo | | |
-| 5 | Abrir *Nuevo libro...*, rellenar todo y darle a *Guardar* | Se cierra la ventanita, sale en la lista y sube el total del contador | | |
-| 6 | Guardar un libro nuevo sin autor | Aviso indicando que falta el autor; el dialogo sigue abierto | | |
-| 7 | Guardar un libro nuevo con titulo y autor ya existentes | Sale el aviso de que ya existe y no lo mete otra vez | | |
-| 8 | Abrir *Nuevo libro...* y darle a *Cancelar* | Se cierra el dialogo sin guardar nada | | |
-| 9 | Clic derecho en un libro y darle a *Eliminar* | Se borra de la lista, baja el contador y sale el aviso abajo | | |
-| 10 | Pulsar *Archivo -> Salir* | Se cierra la aplicacion | | |
+| 1 | Escribir `un` en la busqueda | La lista muestra solo libros con `un` en el titulo o el autor, y el contador se actualiza | Bien, filtra los libros con `un` y cambia el contador | Ninguna |
+| 2 | Elegir un genero y marcar *Disponibles* | Solo salen los libros disponibles de ese genero y cambia el contador | Bien, salen solo los disponibles de ese genero y se actualiza el contador | Ninguna |
+| 3 | Seleccionar un libro prestado y abrir el menu *Libro* | *Prestar* deshabilitado y *Devolver* habilitado | Bien, *Prestar* sale apagado y *Devolver* activo | Ninguna |
+| 4 | Seleccionar un libro prestado y darle a *Devolver* | Pasa a disponible, cambia la ficha y sale el mensaje abajo | Bien, cambia a disponible en la ficha y pone el aviso en la barra | Ninguna |
+| 5 | Abrir *Nuevo libro...*, rellenar todo y darle a *Guardar* | Se cierra la ventanita, sale en la lista y sube el total del contador | Bien, se guarda el libro, aparece en la lista y sube el total | Ninguna |
+| 6 | Guardar un libro nuevo sin autor | Aviso indicando que falta el autor; el dialogo sigue abierto | Bien, sale el texto rojo de aviso y la ventana sigue abierta | Ninguna |
+| 7 | Guardar un libro nuevo con titulo y autor ya existentes | Sale el aviso de que ya existe y no lo mete otra vez | Bien, avisa de que ya existe y no lo duplica | Ninguna |
+| 8 | Abrir *Nuevo libro...* y darle a *Cancelar* | Se cierra el dialogo sin guardar nada | Bien, se cierra sin anadir nada | Ninguna |
+| 9 | Clic derecho en un libro y darle a *Eliminar* | Se borra de la lista, baja el contador y sale el aviso abajo | Bien, desaparece de la lista, baja el contador y avisa abajo | Ninguna |
+| 10 | Pulsar *Archivo -> Salir* | Se cierra la aplicacion | Bien, se cierra la ventana principal | Ninguna |
