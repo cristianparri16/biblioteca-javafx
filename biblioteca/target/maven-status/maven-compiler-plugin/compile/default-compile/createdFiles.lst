@@ -1,8 +1,0 @@
-com\mycompany\biblioteca\controlador\ControladorPrincipal.class
-com\mycompany\biblioteca\vista\VistaPrincipal.class
-com\mycompany\biblioteca\controlador\ControladorNuevoLibro.class
-module-info.class
-com\mycompany\biblioteca\vista\VistaNuevoLIbro.class
-com\mycompany\biblioteca\BibliotecaApp.class
-com\mycompany\biblioteca\modelo\Libro.class
-com\mycompany\biblioteca\modelo\Biblioteca.class
