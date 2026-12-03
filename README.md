@@ -1,76 +1,77 @@
 # Gestion de Biblioteca (JavaFX)
 
-Aplicacion de escritorio en Java y JavaFX con arquitectura MVC para gestionar un catalogo de libros: filtrar por texto, genero y disponibilidad, ver la ficha, prestar y devolver, eliminar libros y anadir libros nuevos.
+Aplicacion hecha en Java y JavaFX con MVC para gestionar una biblioteca. Permite buscar y filtrar libros, ver su ficha, prestarlos, devolverlos, borrarlos y anadir libros nuevos.
 
 ## Capturas
 
 ### Ventana con filtros aplicados
-![Ventana con filtros aplicados](capturas/filtros.png)
+![Filtros](capturas/filtros.png)
 
 ### Menu contextual sobre un libro prestado
-![Menu contextual sobre libro prestado](capturas/contextual.png)
+![Menu contextual](capturas/contextual.png)
 
 ### Dialogo de nuevo libro con aviso
-![Dialogo de nuevo libro con aviso](capturas/nuevo_libro_error.png)
+![Nuevo libro con aviso](capturas/nuevo_libro.png)
 
 ## Arquitectura MVC
 
-- **`BibliotecaApp`**: arranca la aplicacion, crea el modelo, la vista principal y el controlador principal y muestra la ventana.
-- **`modelo.Libro`**: guarda los datos de un libro y los metodos `prestar()` y `devolver()`.
-- **`modelo.Biblioteca`**: guarda la lista de libros y permite agregar, eliminar, buscar duplicados, sacar generos y cargar los datos de ejemplo.
-- **`vista.VistaPrincipal`**: dibuja la ventana principal en un `BorderPane` (menu, filtros, lista, ficha y barra de estado).
-- **`vista.VistaNuevoLIbro`**: dibuja el formulario para anadir un libro nuevo (titulo, autor, ano, paginas, genero, aviso y botones).
-- **`controlador.ControladorPrincipal`**: enlaza `Biblioteca` y `VistaPrincipal`, filtra la lista, actualiza la ficha y el contador y maneja las acciones del menu y la lista.
-- **`controlador.ControladorNuevoLibro`**: valida los campos del formulario de nuevo libro y lo anade al modelo.
+- **`BibliotecaApp`**: clase principal que arranca la ventana y junta el modelo, la vista y el controlador.
+- **`modelo.Libro`**: tiene los datos de cada libro (titulo, autor, ano, paginas, genero y si esta disponible) y los metodos `prestar()` y `devolver()`.
+- **`modelo.Biblioteca`**: guarda la lista de libros, mete los 12 libros de ejemplo y tiene los metodos para anadir, borrar, comprobar si ya existe un libro y sacar los generos.
+- **`vista.VistaPrincipal`**: monta la pantalla principal con un `BorderPane` (menu arriba, filtros a la izquierda, lista en el centro, ficha a la derecha y barra de estado abajo).
+- **`vista.VistaNuevoLIbro`**: monta la ventanita para anadir un libro nuevo con sus campos, la etiqueta de error y los botones Guardar y Cancelar.
+- **`controlador.ControladorPrincipal`**: conecta `Biblioteca` con `VistaPrincipal`, hace los filtros, rellena la ficha y controla lo que pasa al pulsar el menu o la lista.
+- **`controlador.ControladorNuevoLibro`**: comprueba que los datos del libro nuevo esten bien, mira que no este repetido y lo guarda en `Biblioteca`.
 
-Si manana los libros se guardaran en un fichero, solo cambiaria la capa del modelo (`Biblioteca` o una clase en `modelo` para leer y escribir el fichero); las vistas y los controladores no tendrian que tocarse.
+**¿Que cambiaria si los libros se guardaran en un fichero?**
+Solo habria que tocar el paquete `modelo` (la clase `Biblioteca` o una clase nueva ahi dentro que lea y guarde el fichero). Las vistas y los controladores se quedarian igual porque siguen llamando a los mismos metodos del modelo.
 
 ## Eventos (E1-E7)
 
-| Requisito | Control | Evento o propiedad | Metodo del controlador | Que se actualiza en la vista |
+| Req. | Control | Evento o propiedad | Metodo del controlador | Que cambia en la vista |
 | :--- | :--- | :--- | :--- | :--- |
-| E1 | Campo de busqueda | `textProperty()` | `filtrar()` | La lista de libros y el contador |
-| E2 | Combo de genero y radios de estado | `valueProperty()` / `selectedToggleProperty()` | `filtrar()` | La lista de libros y el contador |
-| E3 | Lista de libros | `selectedItemProperty()` | `actualizarSeleccion()` | La ficha del libro y los botones/opciones activos |
-| E4 | Opciones *Prestar* y *Devolver* | `setOnAction` | `prestar()` / `devolver()` | El estado en la ficha, la lista, las opciones y la barra de estado |
-| E5 | *Nuevo libro...*, *Guardar* y *Cancelar* | `setOnAction` | `nuevoLibro()` / `guardar()` | Abre el dialogo; al guardar, anade el libro y refresca lista, generos y contador |
-| E6 | *Eliminar* (menu contextual) | `setOnAction` | `borrar()` | Quita el libro de la lista, refresca generos y contador, limpia ficha y avisa en la barra |
-| E7 | *Salir* | `setOnAction` | `ponerMenu()` (`stage.close()`) | Cierra la ventana |
+| E1 | `txtBusqueda` | `textProperty()` | `filtrar()` | Se actualiza la lista y el contador |
+| E2 | `cbGenero` y radios de disponibilidad | `valueProperty()` / `selectedToggleProperty()` | `filtrar()` | Se actualiza la lista y el contador |
+| E3 | `listaLibros` | `selectedItemProperty()` | `actualizarSeleccion()` | Sale la ficha del libro y se activan o desactivan *Prestar*, *Devolver* y *Eliminar* |
+| E4 | `itemPrestar` e `itemDevolver` | `setOnAction` | `prestar()` y `devolver()` | Cambia el estado en la ficha, refresca la lista y pone un mensaje abajo |
+| E5 | `itemNuevoLibro`, `btnGuardar` y `btnCancelar` | `setOnAction` | `nuevoLibro()` y `guardar()` | Abre el dialogo; si se guarda bien, sale en la lista y sube el contador |
+| E6 | `itemEliminar` (clic derecho) | `setOnAction` | `borrar()` | Quita el libro de la lista, actualiza el contador y avisa abajo |
+| E7 | `itemSalir` | `setOnAction` | `ponerMenu()` (`stage.close()`) | Cierra la ventana |
 
 ## Usabilidad (U1-U4)
 
-- **Menu principal (U1):** *Archivo* (*Nuevo libro...*, *Salir*), *Libro* (*Prestar*, *Devolver*) y *Ayuda* (*Acerca de*).
-- **Menu contextual (U2):** clic derecho sobre un libro de la lista para mostrar *Eliminar*.
-- **Reparto de acciones (U3):** filtros a la izquierda, acciones generales y de estado en el menu superior y eliminar en el clic derecho de la lista.
+- **Menu principal (U1):** arriba estan *Archivo* (*Nuevo libro...* con `Ctrl+N` y *Salir* con `Ctrl+Q`), *Libro* (*Prestar* y *Devolver*) y *Ayuda* (*Acerca de*).
+- **Menu contextual (U2):** al hacer clic derecho encima de un libro de la lista sale *Eliminar*.
+- **Reparto de acciones (U3):** los filtros estan fijos a la izquierda para tenerlos siempre a mano, las acciones generales y de prestar/devolver van en el menu de arriba y el boton de eliminar va con clic derecho sobre el libro para no darle sin querer.
 
 ### Mensajes de la aplicacion (U4)
 
-| Situacion | Texto | Donde aparece |
+| Situacion | Texto | Donde sale |
 | :--- | :--- | :--- |
-| Inicio de la vista | `Listo.` | Barra de estado inferior |
-| Carga del catalogo | `Catalogo cargado.` | Barra de estado inferior |
-| Sin libro seleccionado | `Selecciona un libro` | Panel de ficha |
-| Prestar libro disponible | `Prestado: <titulo>` | Barra de estado inferior |
-| Libro ya prestado | `El libro ya esta prestado.` | Barra de estado inferior |
-| Devolver libro prestado | `Devuelto: <titulo>` | Barra de estado inferior |
-| Libro ya disponible | `El libro ya esta disponible.` | Barra de estado inferior |
-| Eliminar libro | `Eliminado: <titulo>` | Barra de estado inferior |
-| Pulsar *Acerca de* | `Gestion de Biblioteca - aplicacion JavaFX con MVC` | Barra de estado inferior |
-| Faltan titulo, autor o genero | `Debes rellenar titulo, autor y genero.` | Aviso en el dialogo de nuevo libro |
-| Libro duplicado | `Ya existe un libro con ese titulo y autor.` | Aviso en el dialogo de nuevo libro |
-| Error al agregar en el modelo | `No se pudo añadir el libro.` | Aviso en el dialogo de nuevo libro |
+| Al abrir la ventana | `Listo.` | Barra de estado de abajo |
+| Al cargar los libros iniciales | `Catalogo cargado.` | Barra de estado de abajo |
+| Cuando no hay ningun libro marcado | `Selecciona un libro` | En el panel de la ficha |
+| Al prestar un libro | `Prestado: <titulo>` | Barra de estado de abajo |
+| Si ya estaba prestado | `El libro ya esta prestado.` | Barra de estado de abajo |
+| Al devolver un libro | `Devuelto: <titulo>` | Barra de estado de abajo |
+| Si ya estaba disponible | `El libro ya esta disponible.` | Barra de estado de abajo |
+| Al borrar un libro | `Eliminado: <titulo>` | Barra de estado de abajo |
+| Al pulsar *Acerca de* | `Gestion de Biblioteca - aplicacion JavaFX con MVC` | Barra de estado de abajo |
+| Si falta titulo, autor o genero al guardar | `Debes rellenar titulo, autor y genero.` | En rojo dentro del dialogo de nuevo libro |
+| Si el libro ya existe | `Ya existe un libro con ese titulo y autor.` | En rojo dentro del dialogo de nuevo libro |
+| Si falla al guardar | `No se pudo añadir el libro.` | En rojo dentro del dialogo de nuevo libro |
 
 ## Pruebas
 
 | N.º | Accion | Resultado esperado | Resultado obtenido | Incidencia |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | Escribir `un` en la busqueda | La lista muestra solo libros con `un` en el titulo o el autor, y el contador se actualiza | | |
-| 2 | Elegir un genero y marcar *Disponibles* | La lista muestra solo los libros disponibles de ese genero y el contador se actualiza | | |
+| 2 | Elegir un genero y marcar *Disponibles* | Solo salen los libros disponibles de ese genero y cambia el contador | | |
 | 3 | Seleccionar un libro prestado y abrir el menu *Libro* | *Prestar* deshabilitado y *Devolver* habilitado | | |
-| 4 | Seleccionar un libro prestado y pulsar *Devolver* | Pasa a disponible, se actualiza la ficha y sale el mensaje en la barra de estado | | |
-| 5 | Abrir *Nuevo libro...*, rellenar datos y pulsar *Guardar* | Se anade el libro, se cierra el dialogo y se actualiza la lista y el contador | | |
+| 4 | Seleccionar un libro prestado y darle a *Devolver* | Pasa a disponible, cambia la ficha y sale el mensaje abajo | | |
+| 5 | Abrir *Nuevo libro...*, rellenar todo y darle a *Guardar* | Se cierra la ventanita, sale en la lista y sube el total del contador | | |
 | 6 | Guardar un libro nuevo sin autor | Aviso indicando que falta el autor; el dialogo sigue abierto | | |
-| 7 | Guardar un libro nuevo duplicado | Aviso de que ya existe; el dialogo sigue abierto y no se duplica | | |
-| 8 | Abrir *Nuevo libro...* y pulsar *Cancelar* | Se cierra el dialogo sin anadir ningun libro | | |
-| 9 | Clic derecho sobre un libro y pulsar *Eliminar* | Se borra el libro, se actualiza el contador y sale el mensaje en la barra de estado | | |
+| 7 | Guardar un libro nuevo con titulo y autor ya existentes | Sale el aviso de que ya existe y no lo mete otra vez | | |
+| 8 | Abrir *Nuevo libro...* y darle a *Cancelar* | Se cierra el dialogo sin guardar nada | | |
+| 9 | Clic derecho en un libro y darle a *Eliminar* | Se borra de la lista, baja el contador y sale el aviso abajo | | |
 | 10 | Pulsar *Archivo -> Salir* | Se cierra la aplicacion | | |
