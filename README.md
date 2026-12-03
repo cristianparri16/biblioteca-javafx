@@ -17,9 +17,9 @@ Aplicacion hecha en Java y JavaFX con MVC para gestionar una biblioteca. Permite
 
 - **`BibliotecaApp`**: clase principal que arranca la ventana y junta el modelo, la vista y el controlador.
 - **`modelo.Libro`**: tiene los datos de cada libro (titulo, autor, ano, paginas, genero y si esta disponible) y los metodos `prestar()` y `devolver()`.
-- **`modelo.Biblioteca`**: guarda la lista de libros, mete los 12 libros de ejemplo y tiene los metodos para anadir, borrar, comprobar si ya existe un libro y sacar los generos.
+- **`modelo.Biblioteca`**: guarda la lista de libros, mete los libros de ejemplo y tiene los metodos para anadir, borrar, comprobar si ya existe un libro y sacar los generos.
 - **`vista.VistaPrincipal`**: monta la pantalla principal con un `BorderPane` (menu arriba, filtros a la izquierda, lista en el centro, ficha a la derecha y barra de estado abajo).
-- **`vista.VistaNuevoLIbro`**: monta la ventanita para anadir un libro nuevo con sus campos, la etiqueta de error y los botones Guardar y Cancelar.
+- **`vista.VistaNuevoLIbro`**: monta la ventanita para anadir un libro nuevo con sus campos y los botones Guardar y Cancelar.
 - **`controlador.ControladorPrincipal`**: conecta `Biblioteca` con `VistaPrincipal`, hace los filtros, rellena la ficha y controla lo que pasa al pulsar el menu o la lista.
 - **`controlador.ControladorNuevoLibro`**: comprueba que los datos del libro nuevo esten bien, mira que no este repetido y lo guarda en `Biblioteca`.
 
@@ -57,9 +57,8 @@ Solo habria que tocar el paquete `modelo` (la clase `Biblioteca` o una clase nue
 | Si ya estaba disponible | `El libro ya esta disponible.` | Barra de estado de abajo |
 | Al borrar un libro | `Eliminado: <titulo>` | Barra de estado de abajo |
 | Al pulsar *Acerca de* | `Gestion de Biblioteca - aplicacion JavaFX con MVC` | Barra de estado de abajo |
-| Si falta titulo, autor o genero al guardar | `Debes rellenar titulo, autor y genero.` | En rojo dentro del dialogo de nuevo libro |
-| Si el libro ya existe | `Ya existe un libro con ese titulo y autor.` | En rojo dentro del dialogo de nuevo libro |
-| Si falla al guardar | `No se pudo añadir el libro.` | En rojo dentro del dialogo de nuevo libro |
+| Si falta algun dato obligatorio al guardar | Ventana de aviso (*No se puede guardar el libro* / *Falta el autor. Escribelo para poder guardar.*) | Ventana emergente (`Alert`) sobre el dialogo |
+| Si el libro ya existe | Ventana de aviso indicando que ya existe el libro | Ventana emergente (`Alert`) sobre el dialogo |
 
 ## Pruebas
 
@@ -70,7 +69,7 @@ Solo habria que tocar el paquete `modelo` (la clase `Biblioteca` o una clase nue
 | 3 | Seleccionar un libro prestado y abrir el menu *Libro* | *Prestar* deshabilitado y *Devolver* habilitado | Bien, *Prestar* sale apagado y *Devolver* activo | Ninguna |
 | 4 | Seleccionar un libro prestado y darle a *Devolver* | Pasa a disponible, cambia la ficha y sale el mensaje abajo | Bien, cambia a disponible en la ficha y pone el aviso en la barra | Ninguna |
 | 5 | Abrir *Nuevo libro...*, rellenar todo y darle a *Guardar* | Se cierra la ventanita, sale en la lista y sube el total del contador | Bien, se guarda el libro, aparece en la lista y sube el total | Ninguna |
-| 6 | Guardar un libro nuevo sin autor | Aviso indicando que falta el autor; el dialogo sigue abierto | Bien, sale el texto rojo de aviso y la ventana sigue abierta | Ninguna |
+| 6 | Guardar un libro nuevo sin autor | Sale la ventana de aviso de que falta el autor; el dialogo sigue abierto | Bien, sale el aviso emergente y al aceptar sigue el dialogo abierto | Ninguna |
 | 7 | Guardar un libro nuevo con titulo y autor ya existentes | Sale el aviso de que ya existe y no lo mete otra vez | Bien, avisa de que ya existe y no lo duplica | Ninguna |
 | 8 | Abrir *Nuevo libro...* y darle a *Cancelar* | Se cierra el dialogo sin guardar nada | Bien, se cierra sin anadir nada | Ninguna |
 | 9 | Clic derecho en un libro y darle a *Eliminar* | Se borra de la lista, baja el contador y sale el aviso abajo | Bien, desaparece de la lista, baja el contador y avisa abajo | Ninguna |
